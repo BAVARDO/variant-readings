@@ -1,0 +1,12 @@
+NOTICE · 引文版权
+
+本仓库中的对照引文（英文原文、中译文段落、书页截图）版权归原作者及出版社所有，
+不因本仓库的 CC BY-NC 4.0 / MIT 许可而改变。
+
+CC BY-NC 4.0 与 MIT 仅适用于我们自己的原创部分（脚本、整理、标注、版式、说明文字）。
+引文仅用于评论、研究与比对（quotation for criticism and research）；如权利人提出要求，我们会删除相关引文。
+
+本仓库的许可划分：
+
+- 代码（tools/）：MIT License — 见 LICENSE
+- 文字内容（报告、标注、版式）：CC BY-NC 4.0 — 见 LICENSE-CC-BY-NC-4.0.md
