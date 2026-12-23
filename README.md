@@ -18,7 +18,7 @@
 | **number** | 🟡 | 数字不一致（例：1925 → 1923） |
 
 每一条都附 **原文 / 中译对照 + 前后各 1 个自然段上下文 + 原文段号 + 说明**，输出是一册可以直接翻的对照 PDF。
-> **v4 全量回审 · 半成品（2026-12-22）**：v3 的句级对齐有「假配对」（相似度很低也配）→ 会把漏译误判成「有对应」。现在 34 册全量回审：所有对齐句对再做 Qwen 语义审 → 不一致的退回候选 → 重跑 → **自然段级 1+1 + 句级 red span** 重排。**v4 已重出的 19 册在 `pdf/V4/`；v3 旧版 36 册留在 `pdf/V3/` 存档（作废）。v4 会继续逐步复审、替换。**
+> **v4 全量回审 34/34 完成（2026-12-23）**：v3 的句级对齐有「假配对」（相似度很低也配）→ 会把漏译误判成「有对应」。34 册已全部按 v4 重审：全量 Qwen 语义审 → 不一致的退回候选 → **自然段级 1+1 + 句级 red span** 重排。**`pdf/V4/` 34 册**；另下一批 2 册（ni、pb）已出；v3 旧版 36 册在 `pdf/V3/` 存档（作废）。
 
 > 命中 = **疑点**，不是定论。每条都给了出处，欢迎回原书复核。
 
@@ -44,43 +44,66 @@
 
 **但对「增加」的部分，我们的态度要重得多。** 原文没有、却被写进译本里的话，是在**替作者说话**。读者以为那是作者的观点，其实不是——**这让人有一种被欺骗的感觉**。这种改动没有「环境如此」可以解释，也更值得读者睁大眼睛。
 
-## 已核查书目 · **v4 半成品（19 / 34 册）**
+## 已核查书目 · **v4 全量回审 34 / 34 册**
 
-> v4 回审队列共 34 册；下表 = 已按 v4 标准重出、放在 `pdf/V4/` 的 19 册。
-> 旧（v3）的「0 条」「只发现数字差异」等结论已作废，不再列出——那套对齐假配对会吃掉漏译。
+> v4 回审队列共 34 册 —— **2026-12-23 全部完成**。下表 = 按 v4 标准重出、放在 `pdf/V4/` 的 34 册（合计 **1304 条 / 2191 页**）。
+> 旧（v3）的「0 条」「只发现数字差异」等结论已作废。
 
 | 书 | 条数 | 页 |
 |---|---:|---:|
-| 剑桥中国秦汉史 Vol 1 | 140（red 139 · number 1） | 220 |
-| 剑桥中国晚清史（上） Vol 10 | 46（red 44 · number 2） | 95 |
-| 剑桥中华人民共和国史（下） Vol 15 | 58（red 52 · number 6） | 111 |
-| 剑桥中国辽西夏金元史 Vol 6 | 37（red 29 · number 8） | 68 |
-| 剑桥中国隋唐史 Vol 3 Part 1 | 44（red 38 · number 6） | 90 |
+| 昨日之前的世界 The World Until Yesterday | 177（red 177） | 285 |
+| 气候创造历史 第3、5、11章 剪贴本 | 158（red 62 · number 3 · blue 93） | 211 |
 | 经济与社会 Economy and Society | 150（red 147 · number 3） | 279 |
-| 气候创造历史 第3、5、11章 剪贴本 | 158（red 62 · blue 93 · number 3） | 211 |
-| 历史的回归 The Return of History | 24（red） | 39 |
+| 剑桥中国秦汉史 The Cambridge History of China Vol 1 | 140（red 139 · number 1） | 220 |
+| 崩溃 Collapse | 72（red 67 · number 5） | 115 |
+| 剑桥中华人民共和国史（下） The Cambridge History of China Vol 15 | 58（red 52 · number 6） | 111 |
+| 剧变 Upheaval | 53（red 51 · number 2） | 81 |
+| 剑桥中国晚清史（上） The Cambridge History of China Vol 10 | 46（red 44 · number 2） | 95 |
+| 剑桥中国隋唐史 The Cambridge History of China Vol 3 Part 1 | 44（red 38 · number 6） | 90 |
+| 枪炮、病菌与钢铁 Guns, Germs, and Steel | 42（red 38 · number 4） | 69 |
+| 剑桥中华民国史（下） The Cambridge History of China Vol 13 | 37（red 29 · number 8） | 69 |
+| 剑桥中国辽西夏金元史 The Cambridge History of China Vol 6 | 37（red 29 · number 8） | 68 |
+| 剑桥中华民国史（上） The Cambridge History of China Vol 12 | 29（red 23 · number 6） | 56 |
+| 债 5000年债务史 Debt The First 5,000 Years | 26（red 25 · number 1） | 40 |
 | 历史的运用与滥用 The Uses and Abuses of History | 25（red 24 · number 1） | 51 |
-| 娱乐至死 Amusing Ourselves to Death | 19（red） | 37 |
-| 毫无意义的工作 Bullshit Jobs | 15（red） | 23 |
-| 设计自由 Designing Freedom | 9（red） | 13 |
-| 在缅甸寻找乔治·奥威尔 Finding George Orwell in Burma | 9（red） | 13 |
-| 画地为牢 Prisons We Choose to Live Inside | 6（red） | 8 |
-| 新教伦理与资本主义精神 The Protestant Ethic and the Spirit of Capitalism | 5（red） | 7 |
-| 现代性的隐忧 The Malaise of Modernity | 3（red） | 4 |
-| 作为意识形态的生物学 Biology as Ideology | 3（red） | 6 |
-| 叙事的胜利 The Triumph of Narrative | 3（red） | 6 |
-| 债：5000 年债务史 Debt: The First 5,000 Years | 26（red 25 · number 1） | 40 |
+| 剑桥中国晚清史（下） The Cambridge History of China Vol 11 | 25（red 20 · number 5） | 49 |
+| 历史的回归 The Return of History | 24（red 24） | 39 |
+| 娱乐至死 Amusing Ourselves to Death | 19（red 19） | 37 |
+| 工作、消费主义和新穷人 Work, Consumerism and the New Poor | 16（red 16） | 27 |
+| 技术垄断：文化向技术投降 Technopoly The Surrender of Culture to Technology | 15（red 15） | 29 |
+| 毫无意义的工作 Bullshit Jobs | 15（red 15） | 23 |
+| 压缩现代性下的韩国 | 14（red 14） | 21 |
+| 剑桥中华人民共和国史（上） The Cambridge History of China Vol 14 | 13（red 11 · number 2） | 22 |
+| 后真相时代 Truth | 12（red 12） | 14 |
+| 是什么缔造了汉江奇迹 | 10（red 10） | 17 |
+| 设计自由 Designing Freedom | 9（red 9） | 13 |
+| 在缅甸寻找乔治·奥威尔 Finding George Orwell in Burma | 9（red 9） | 13 |
+| 老龄化的老虎 Korea's Retirement Predicament | 7（red 7） | 11 |
+| 画地为牢 Prisons We Choose to Live Inside | 6（red 6） | 8 |
+| 新教伦理与资本主义精神 The Protestant Ethic and the Spirit of Capitalism | 5（red 5） | 7 |
+| 作为意识形态的生物学 Biology as Ideology | 3（red 3） | 6 |
+| 叙事的胜利 The Triumph of Narrative | 3（red 3） | 6 |
+| 现代性的隐忧 The Malaise of Modernity | 3（red 3） | 4 |
+| 童年的消逝 The Disappearance of Childhood | 2（red 2） | 5 |
 
-**排队中（v4 待回审，15 册）**：剑桥中国明代史（上） Vol 7、剑桥中国晚清史（下） Vol 11、剑桥中华民国史（上/下） Vol 12/13、剑桥中华人民共和国史（上） Vol 14、崩溃、剧变、枪炮、病菌与钢铁、昨日之前的世界、童年的消逝、技术垄断、竞争性真相、工作消费主义和新穷人、韩国 3 本。
+## 下一批 · 新到书（进行中）
+
+新到已配对的 45 本（`next_queue`）也按同一 v4 标准在做。目前**已完成 2 本**：
+
+| 书 | 条数 | 页 |
+|---|---:|---:|
+| 偿还 Payback | 5（red 5） | 8 |
+| 必要的幻觉 Necessary Illusions | 5（red 5） | 10 |
+
+其余 43 本：现代人小丛书 5 本（rw、ce、uc、ed、rr，进行中）· 理想国译丛 001–019 + 永久记录（20）· 理想国译丛 020–037（18）。
 
 ---
-
 
 ## 关于 V3 / V4
 
 - **`pdf/V3/`** — 旧版（36 册，2026-12-19 ~ 21 出）。**已知句级对齐有「假配对」问题**（低相似度也配，会吃掉漏译）。仅作历史存档；结论以 V4 为准。
-- **`pdf/V4/`** — 重做版（v4 标准：全量 Qwen 语义审每个对齐 pair → v2 → 候选 strict 判 → 自然段 1+1 → 句级 red/blue span → 连续漏译合块 → 重排 → QA）。**已出 19 册，半成品。**
-- **会逐步复审**：V4 剩下的 15 册还在排队，会按同一标准逐本重出（放进 `pdf/V4/`）；README 的「已核查书目」也会跟着更新。
+- **`pdf/V4/`** — 重做版（v4 标准：全量 Qwen 语义审每个对齐 pair → v2 → 候选 strict 判 → 自然段 1+1 → 句级 red/blue span → 连续漏译合块 → 重排 → QA）。**34 / 34 册完成。**
+- **下一批**：新到书 43 本在排队 / 进行中（见「下一批 · 新到书」）。
 
 ## 方法（v4）
 
@@ -150,7 +173,7 @@ v4 的几条硬标准：
 
 ```
 pdf/V3/               v3 旧版对照册（36 册，存档）
-pdf/V4/               v4 已出对照册（19 册；逐步复审替换）
+pdf/V4/               v4 已出对照册（36 册 = 34 全量回审 + 2 下一批）
 samples/              页面样张（v3 旧样张，待更新）
 tools/                qwen_worker.py、layout_gbt_tex.py 等公共工具
 tools/v4/             v4 回审的 6 个通用脚本：pair 审 / apply v2 / blue audit / en span / finalize / layout QA
@@ -188,7 +211,7 @@ python v4_layout_finish.py <book>            # LaTeX → PDF → QA
 
 - **没有做系统性的抽样准确率评测**（没有精确率/召回率数字）。QA 的 `warnings=0 / missing=0 / overfull=0` 只说明**排版**没有溢出/缺字，不说明每条内容都对。
 - 抽查可见的已知问题：扫描 OCR 噪点（如《剑桥中国秦汉史》《经济与社会》的英文段）、个别红色补译里混入脚注/引文、个别断句/拼接不自然。
-- **V4 是半成品（19/34 册）**。引用请回原书；发现错误请开 issue。
+- **V4 已 34/34 完成**（另下一批 2 册）。引用请回原书；发现错误请开 issue。
 
 ## 版权与许可
 
