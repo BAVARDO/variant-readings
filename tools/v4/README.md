@@ -12,7 +12,7 @@
 | `v4_layout_finish.py <prefix>` | 调 `layout_gbt_tex.py` → PDF → QA |
 
 环境变量：
-- `CAMWORK_ROOT` — 数据根目录（默认作者环境 `F:\camwork\工作文件`）
+- `CAMWORK_ROOT` — 数据根目录（默认 `.`）
 - `V4_OUT` / `V4_TEXLOG` — 输出目录
 
 还需要（未随仓库发布）：

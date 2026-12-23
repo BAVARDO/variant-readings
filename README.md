@@ -183,7 +183,7 @@ tools/templates/      旧版示例脚本（《剑桥中国隋唐史》，v3 时�
 ## 复现（示意；不是一键复现）
 
 > 通用 v4 脚本已放进 `tools/v4/`（6 个）。**逐书的 `<book>_*` 脚本没有随仓库发布**（它们按书而异）；`tools/templates/cam_v03_*` 是 v3 时代的旧示例，只作参考。
-> 跑法：把环境变量 `CAMWORK_ROOT` 指到你的数据目录（作者的环境是 `F:\camwork\工作文件`），输出目录用 `V4_OUT`。完整数据（切好的中英文 JSON）没有公开；本仓库**不做一键复现**。
+> 跑法：把环境变量 `CAMWORK_ROOT` 指到你的数据目录，输出目录用 `V4_OUT`。完整数据（切好的中英文 JSON）没有公开；本仓库**不做一键复现**。
 
 ```bash
 python <book>_sent_align.py                  # 句级对齐 → *_sent_align.json

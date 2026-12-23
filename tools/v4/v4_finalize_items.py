@@ -5,7 +5,7 @@ splits consecutive-leak runs into blocks (per-E boundary rule), builds sentence 
 rewrites explanation with 1-based 原文段 ranges. Drops blue false-additions (v4 audit outcome: all prior blues withdrawn)."""
 import json,re,sys,collections,ast,unicodedata,os
 from pathlib import Path
-BASE=Path(os.environ.get('CAMWORK_ROOT', r'F:\camwork\工作文件'))
+BASE=Path(os.environ.get('CAMWORK_ROOT', '.'))
 sys.path.insert(0,str(Path(__file__).resolve().parent.parent))
 pref=sys.argv[1]
 q={x['id']:x for x in json.loads((BASE/'团队'/'reaudit_queue.json').read_text(encoding='utf-8'))['queue']}

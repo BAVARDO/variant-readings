@@ -2,7 +2,7 @@
 """reaudit_apply_v2.py <prefix>: pair_review→sent_align v2, backup *.v1, clear old judg outputs."""
 import json,sys,shutil,os
 from pathlib import Path
-BASE=Path(os.environ.get('CAMWORK_ROOT', r'F:\camwork\工作文件'))
+BASE=Path(os.environ.get('CAMWORK_ROOT', '.'))
 sys.path.insert(0,str(Path(__file__).resolve().parent.parent))
 pref=sys.argv[1]
 sp=[p for p in BASE.rglob(pref+'_sent_align.json') if 'bak' not in str(p).lower() and p.name==pref+'_sent_align.json']

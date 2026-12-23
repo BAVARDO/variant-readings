@@ -3,7 +3,7 @@
 import json, os, sys, time, re, math
 from pathlib import Path
 from datetime import datetime
-BASE=Path(os.environ.get('CAMWORK_ROOT', r'F:\camwork\工作文件'))
+BASE=Path(os.environ.get('CAMWORK_ROOT', '.'))
 sys.path.insert(0,str(Path(__file__).resolve().parent.parent))
 sys.path.insert(0,str(BASE/'脚本'))
 import qwen_worker as qw
