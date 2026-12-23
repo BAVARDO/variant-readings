@@ -46,13 +46,13 @@
 
 ## 已核查书目 · **v4 全量回审 34 / 34 册**
 
-> v4 回审队列共 34 册 —— **2026-12-23 全部完成**。下表 = 按 v4 标准重出、放在 `pdf/V4/` 的 34 册（合计 **1304 条 / 2191 页**）。
+> v4 回审队列共 34 册 —— **2026-12-23 全部完成**。下表 = 按 v4 标准重出、放在 `pdf/V4/` 的 34 册（合计 **1304 条 / 2189 页**）。
 > 旧（v3）的「0 条」「只发现数字差异」等结论已作废。
 
 | 书 | 条数 | 页 |
 |---|---:|---:|
 | 昨日之前的世界 The World Until Yesterday | 177（red 177） | 285 |
-| 气候创造历史 第3、5、11章 剪贴本 | 158（red 62 · number 3 · blue 93） | 211 |
+| 气候创造历史 第3、5、11章 剪贴本 | 158（red 62 · number 3 · blue 93） | 212 |
 | 经济与社会 Economy and Society | 150（red 147 · number 3） | 279 |
 | 剑桥中国秦汉史 The Cambridge History of China Vol 1 | 140（red 139 · number 1） | 220 |
 | 崩溃 Collapse | 72（red 67 · number 5） | 115 |
@@ -67,7 +67,7 @@
 | 债 5000年债务史 Debt The First 5,000 Years | 26（red 25 · number 1） | 40 |
 | 历史的运用与滥用 The Uses and Abuses of History | 25（red 24 · number 1） | 51 |
 | 剑桥中国晚清史（下） The Cambridge History of China Vol 11 | 25（red 20 · number 5） | 49 |
-| 历史的回归 The Return of History | 24（red 24） | 39 |
+| 历史的回归 The Return of History | 24（red 24） | 38 |
 | 娱乐至死 Amusing Ourselves to Death | 19（red 19） | 37 |
 | 工作、消费主义和新穷人 Work, Consumerism and the New Poor | 16（red 16） | 27 |
 | 技术垄断：文化向技术投降 Technopoly The Surrender of Culture to Technology | 15（red 15） | 29 |
@@ -76,13 +76,13 @@
 | 剑桥中华人民共和国史（上） The Cambridge History of China Vol 14 | 13（red 11 · number 2） | 22 |
 | 后真相时代 Truth | 12（red 12） | 14 |
 | 是什么缔造了汉江奇迹 | 10（red 10） | 17 |
-| 设计自由 Designing Freedom | 9（red 9） | 13 |
+| 设计自由 Designing Freedom | 9（red 9） | 12 |
 | 在缅甸寻找乔治·奥威尔 Finding George Orwell in Burma | 9（red 9） | 13 |
 | 老龄化的老虎 Korea's Retirement Predicament | 7（red 7） | 11 |
 | 画地为牢 Prisons We Choose to Live Inside | 6（red 6） | 8 |
 | 新教伦理与资本主义精神 The Protestant Ethic and the Spirit of Capitalism | 5（red 5） | 7 |
 | 作为意识形态的生物学 Biology as Ideology | 3（red 3） | 6 |
-| 叙事的胜利 The Triumph of Narrative | 3（red 3） | 6 |
+| 叙事的胜利 The Triumph of Narrative | 3（red 3） | 5 |
 | 现代性的隐忧 The Malaise of Modernity | 3（red 3） | 4 |
 | 童年的消逝 The Disappearance of Childhood | 2（red 2） | 5 |
 
@@ -211,7 +211,7 @@ python v4_layout_finish.py <book>            # LaTeX → PDF → QA
 
 ## 核验状态（坦白）
 
-- **span gate（2026-12-23 全量）**：`tools/span_gate.py` → red **1166 条中 961 过 / 205 fail（17.6%，en span 少标 202 + 无句数 3）** → 见 [span-gate-2026-12-23.md](span-gate-2026-12-23.md)。**重出前必须全过**。
+- **span gate**：`tools/span_gate.py` → 2026-12-23 初查 red 1166 中 **961 过 / 205 fail** → 修 `v4_en_span` + `finalize` 后 **2026-12-24 gate 0 fail（1166/1166）**。见 [span-gate-2026-12-23.md](span-gate-2026-12-23.md)。**重出前必须全过**。
 
 - **分层抽检（2026-12-24，新 seed 20261224）**：gate 修复后 80 条（number 25 · blue 25 · red 30）→ [抽检复核记录-2026-12-24.md](抽检复核记录-2026-12-24.md)：ok 42 / span 4 / bad 9 / maybe 25（red 30：21 ok · 4 span · 5 bad；number 25：21 ok · 4 bad；blue 25：全 maybe）。
 - **抽样复核（2026-12-23）**：随机抽 30 条（seed 20261223）→ [抽检复核记录-2026-12-23.md](抽检复核记录-2026-12-23.md)：16 成立 / 8 span 缺陷 / 4 应剔 / 2 存疑。仍不是系统性准确率评测（n=30）。QA 的 `warnings=0 / missing=0 / overfull=0` 只说明**排版**没有溢出/缺字，不说明每条内容都对。
