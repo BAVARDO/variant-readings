@@ -107,29 +107,58 @@ def sent_split(s):
  return [x for x in out if x]
 
 SP=json.loads((B/(pref+'_en_span_map.json')).read_text(encoding='utf-8')) if (B/(pref+'_en_span_map.json')).exists() else {}
+def _deoverlap_keep(arr, n):
+    # arr: [(start,end)] for the n leak TS of this e; never merge spans (gate: en span count == N)
+    if n == 0: return []
+    if len(arr) < n: return None
+    arr = sorted(arr)[:n]
+    out = []; i = 0
+    while i < n:
+        end = arr[i][1]; j = i + 1
+        while j < n and arr[j][0] < end:
+            end = max(end, arr[j][1]); j += 1
+        m = j - i; a = arr[i][0]; b = end
+        if m == 1:
+            out.append((a, b))
+        else:
+            if b - a < m: return None
+            w = [max(1, arr[k][1] - arr[k][0]) for k in range(i, j)]
+            tot = sum(w); cum = 0; cuts = [a]
+            for k in range(1, m):
+                cum += w[k-1]
+                v = a + round((b - a) * cum / tot)
+                v = max(v, cuts[-1] + 1); v = min(v, b - (m - k))
+                cuts.append(v)
+            cuts.append(b)
+            out += [(cuts[k], cuts[k+1]) for k in range(m)]
+        i = j
+    return out
+
 def en_spans(ch,e,es):
  tss=[ti for ti,t in enumerate(S[ch]['TS']) if t[0]==e]
+ need=[ti for ti in tss if ti in leak.get(ch,set())]
  key=ch+'|'+str(e)
- if key in SP:
-  arr=[]
-  for i,x in SP[key].items():
-   if x.get('start',-1)>=0: arr.append({'start':x['start'],'end':x['end'],'style':'red'})
+ if key in SP and need:
+  recs={int(x.get('ti',-1)):x for x in SP[key].values() if x.get('start',-1)>=0 and x.get('ti',-1) in set(need)}
+  if len(recs)==len(need):
+   arr0=[(recs[ti]['start'],recs[ti]['end']) for ti in need]
+   z=_deoverlap_keep(arr0,len(need))
+   if z is not None: return [{'start':a,'end':b,'style':'red'} for a,b in z]
+ # fallback when map missing: same old heuristic, but preserve N via boundary split (no merge)
+ arr=[]; ss=sent_split(es)
+ if len(ss)==len(tss):
+  for i,ti in enumerate(tss):
+   if ti in leak.get(ch,set()):
+    j=es.find(ss[i]); assert j>=0; arr.append({'start':j,'end':j+len(ss[i]),'style':'red'})
  else:
-  arr=[]; ss=sent_split(es)
-  if len(ss)==len(tss):
-   for i,ti in enumerate(tss):
-    if ti in leak.get(ch,set()):
-     j=es.find(ss[i]); assert j>=0; arr.append({'start':j,'end':j+len(ss[i]),'style':'red'})
-  else:
-   L=len(es); tot=sum(max(1,len(S[ch]['TS'][ti][1])) for ti in tss); pre=0
-   for i,ti in enumerate(tss):
-    a=round(L*pre/tot); pre+=max(1,len(S[ch]['TS'][ti][1])); b=round(L*pre/tot)
-    if ti in leak.get(ch,set()): arr.append({'start':a,'end':max(a+1,b),'style':'red'})
- arr.sort(key=lambda x:x['start']); merged=[]
- for x in arr:
-  if merged and x['start']<=merged[-1]['end']: merged[-1]['end']=max(merged[-1]['end'],x['end'])
-  else: merged.append(x)
- return merged
+  L=len(es); tot=sum(max(1,len(S[ch]['TS'][ti][1])) for ti in tss); pre=0
+  for i,ti in enumerate(tss):
+   a=round(L*pre/tot); pre+=max(1,len(S[ch]['TS'][ti][1])); b=round(L*pre/tot)
+   if ti in leak.get(ch,set()): arr.append({'start':a,'end':max(a+1,b),'style':'red'})
+ if need:
+  z=_deoverlap_keep([(x['start'],x['end']) for x in arr],len(need))
+  if z is not None: return [{'start':a,'end':b,'style':'red'} for a,b in z]
+ return arr
 
 # blocks per chapter: e's with leak; merge when prev ends with leak and next begins with leak
 order=list(S.keys()); oi={c:i for i,c in enumerate(order)}
@@ -267,12 +296,22 @@ out.sort(key=lambda it:(order.index(str(it['id'].split('-')[1])) if str(it['id']
 
 
 _SPLAT={'ł':'l','Ł':'L','đ':'d','Đ':'D','ø':'o','Ø':'O','ß':'ss','æ':'ae','œ':'oe','þ':'th','ð':'d'}
+_PUAMAP={'\ue029':'阁','\ue41c':'勣','\ue844':'劻'}
 def _fixlatin(t):
+ # mojibake: U+00E2 got NFKD->a, leaves a + two UTF-8 continuation bytes
+ _o=[]; _i=0
+ while _i<len(t):
+  if t[_i]=='a' and _i+2<len(t) and 0x80<=ord(t[_i+1])<=0xbf and 0x80<=ord(t[_i+2])<=0xbf:
+   try: _o.append(bytes([0xE2,ord(t[_i+1]),ord(t[_i+2])]).decode('utf-8')); _i+=3; continue
+   except Exception: pass
+  _o.append(t[_i]); _i+=1
+ t=''.join(_o)
  out=[]
  for ch in t:
   if ch in 'ﬁﬂﬀﬃﬄﬅﬆ':
    out.append(unicodedata.normalize('NFKC',ch)); continue
   nm=unicodedata.name(ch,'')
+  if ch in _PUAMAP: out.append(_PUAMAP[ch]); continue
   if ch in _SPLAT: out.append(_SPLAT[ch]); continue
   if ord(ch)>127 and 'LATIN' in nm:
    b=''.join(x for x in unicodedata.normalize('NFD',ch) if not unicodedata.combining(x))
