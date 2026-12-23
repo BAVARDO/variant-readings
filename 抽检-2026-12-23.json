@@ -1,0 +1,272 @@
+[
+ {
+  "i": 1,
+  "book": "amusing",
+  "title": "娱乐至死",
+  "id": "red-11-10",
+  "kind": "red",
+  "verdict": "ok",
+  "note": "en 4/zh 4；4 句对应"
+ },
+ {
+  "i": 2,
+  "book": "cam_v01",
+  "title": "剑桥中国秦汉史 Vol 1",
+  "id": "red-16-139",
+  "kind": "red",
+  "verdict": "bad",
+  "note": "应剔：脚注/文献（99 Zürcher, Buddhist conquest…；101 Pancavimsati…）"
+ },
+ {
+  "i": 3,
+  "book": "cam_v03",
+  "title": "剑桥中国隋唐史",
+  "id": "num-9-124",
+  "kind": "number",
+  "verdict": "bad",
+  "note": "假阳性：英文 “754-97” = 754–797 缩写，中译 754—797 相同"
+ },
+ {
+  "i": 4,
+  "book": "cam_v15",
+  "title": "剑桥中华人民共和国史（下）",
+  "id": "red-2-289",
+  "kind": "red",
+  "verdict": "span",
+  "note": "说明 2 句，en span 1（缺 “They said…” 句）"
+ },
+ {
+  "i": 5,
+  "book": "cam_v15",
+  "title": "剑桥中华人民共和国史（下）",
+  "id": "red-7-97",
+  "kind": "red",
+  "verdict": "ok",
+  "note": "en 2/zh 2"
+ },
+ {
+  "i": 6,
+  "book": "dd_collapse",
+  "title": "崩溃",
+  "id": "num-16-532",
+  "kind": "number",
+  "verdict": "ok",
+  "note": "英文 2,000 vs 中译 2 600，成立"
+ },
+ {
+  "i": 7,
+  "book": "dd_collapse",
+  "title": "崩溃",
+  "id": "red-12-13",
+  "kind": "red",
+  "verdict": "ok",
+  "note": "en 6/zh 6"
+ },
+ {
+  "i": 8,
+  "book": "dd_upheaval",
+  "title": "剧变",
+  "id": "red-0-0",
+  "kind": "red",
+  "verdict": "span",
+  "note": "说明 4 句，en span 2（缺 2 个英文 span）"
+ },
+ {
+  "i": 9,
+  "book": "dd_upheaval",
+  "title": "剧变",
+  "id": "red-1-61",
+  "kind": "red",
+  "verdict": "ok",
+  "note": "en 2/zh 2"
+ },
+ {
+  "i": 10,
+  "book": "dd_upheaval",
+  "title": "剧变",
+  "id": "red-8-42",
+  "kind": "red",
+  "verdict": "ok",
+  "note": "en 1/zh 1"
+ },
+ {
+  "i": 11,
+  "book": "dd_wuwy",
+  "title": "昨日之前的世界",
+  "id": "red-11-174",
+  "kind": "red",
+  "verdict": "span",
+  "note": "en span 起点偏早：从 “ 1840s.” 起（含上句尾）"
+ },
+ {
+  "i": 12,
+  "book": "dd_wuwy",
+  "title": "昨日之前的世界",
+  "id": "red-11-47",
+  "kind": "red",
+  "verdict": "ok",
+  "note": "en 2/zh 2"
+ },
+ {
+  "i": 13,
+  "book": "dd_wuwy",
+  "title": "昨日之前的世界",
+  "id": "red-11-48",
+  "kind": "red",
+  "verdict": "span",
+  "note": "说明 2 句，en span 1"
+ },
+ {
+  "i": 14,
+  "book": "dd_wuwy",
+  "title": "昨日之前的世界",
+  "id": "red-12-4",
+  "kind": "red",
+  "verdict": "ok",
+  "note": "en 1/zh 1"
+ },
+ {
+  "i": 15,
+  "book": "dd_wuwy",
+  "title": "昨日之前的世界",
+  "id": "red-9-56",
+  "kind": "red",
+  "verdict": "ok",
+  "note": "en 1/zh 1"
+ },
+ {
+  "i": 16,
+  "book": "es",
+  "title": "经济与社会",
+  "id": "red-2-274",
+  "kind": "red",
+  "verdict": "bad",
+  "note": "应剔：OCR 乱码标题（ArpropriaWm of Materi4l MMnS of Prod14Ctkm 1 3）；说明里也写「乱码疑为…」"
+ },
+ {
+  "i": 17,
+  "book": "kl",
+  "title": "气候创造历史（剪贴本）",
+  "id": "blue-11-89",
+  "kind": "blue",
+  "verdict": "maybe",
+  "note": "blue 增补：未能独立确认（中文段落内容 vs 德文原段，未逐句核完）"
+ },
+ {
+  "i": 18,
+  "book": "kl",
+  "title": "气候创造历史（剪贴本）",
+  "id": "blue-5-35",
+  "kind": "blue",
+  "verdict": "maybe",
+  "note": "blue 增补：原判词「无法找到 B 中一句连续原文完整表达 A 的整句信息」——存疑"
+ },
+ {
+  "i": 19,
+  "book": "kl",
+  "title": "气候创造历史（剪贴本）",
+  "id": "num-11-291",
+  "kind": "number",
+  "verdict": "ok",
+  "note": "德文 etwa 350 Jahren vs 中译 三百二十年左右（350 vs 320），成立"
+ },
+ {
+  "i": 20,
+  "book": "kl",
+  "title": "气候创造历史（剪贴本）",
+  "id": "red-11-18",
+  "kind": "red",
+  "verdict": "span",
+  "note": "说明 3 句，en span 1 / zh 3"
+ },
+ {
+  "i": 21,
+  "book": "kl",
+  "title": "气候创造历史（剪贴本）",
+  "id": "red-5-29",
+  "kind": "red",
+  "verdict": "span",
+  "note": "说明 17 句，en span 10 / zh 17"
+ },
+ {
+  "i": 22,
+  "book": "kl",
+  "title": "气候创造历史（剪贴本）",
+  "id": "red-5-57",
+  "kind": "red",
+  "verdict": "ok",
+  "note": "en 1/zh 1"
+ },
+ {
+  "i": 23,
+  "book": "kl",
+  "title": "气候创造历史（剪贴本）",
+  "id": "red-5-74",
+  "kind": "red",
+  "verdict": "span",
+  "note": "说明 3 句，en span 2 / zh 3"
+ },
+ {
+  "i": 24,
+  "book": "rg",
+  "title": "是什么缔造了汉江奇迹",
+  "id": "red-5-12",
+  "kind": "red",
+  "verdict": "ok",
+  "note": "en 4/zh 4"
+ },
+ {
+  "i": 25,
+  "book": "tn",
+  "title": "技术垄断",
+  "id": "red-9-6",
+  "kind": "red",
+  "verdict": "span",
+  "note": "说明 1 句，en span 0 / zh 1（英文侧没标红）"
+ },
+ {
+  "i": 26,
+  "book": "v06",
+  "title": "剑桥中国辽西夏金元史",
+  "id": "num-1-712",
+  "kind": "number",
+  "verdict": "bad",
+  "note": "假阳性：英文 “948-82” = 948–982 缩写，中译 948—982 相同"
+ },
+ {
+  "i": 27,
+  "book": "v10",
+  "title": "剑桥中国晚清史（上）",
+  "id": "red-2-124",
+  "kind": "red",
+  "verdict": "ok",
+  "note": "en 1/zh 1"
+ },
+ {
+  "i": 28,
+  "book": "v10",
+  "title": "剑桥中国晚清史（上）",
+  "id": "red-5-66",
+  "kind": "red",
+  "verdict": "ok",
+  "note": "en 1/zh 1"
+ },
+ {
+  "i": 29,
+  "book": "v10",
+  "title": "剑桥中国晚清史（上）",
+  "id": "red-7-21",
+  "kind": "red",
+  "verdict": "ok",
+  "note": "成立（但 en span 里带 OCR 页眉 “TRADE AND THE TREATY OF KULJA R27”）"
+ },
+ {
+  "i": 30,
+  "book": "v11",
+  "title": "剑桥中国晚清史（下）",
+  "id": "red-8-84",
+  "kind": "red",
+  "verdict": "ok",
+  "note": "成立（zh span 带 “*»” 标记）"
+ }
+]
