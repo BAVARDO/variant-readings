@@ -176,7 +176,7 @@ v4 的几条硬标准：
 ```
 pdf/V3/               v3 旧版对照册（36 册，存档）
 pdf/V4/               v4 已出对照册（38 册 = 34 全量回审 + 4 下一批）
-samples/              页面样张（v3 旧样张，待更新）
+samples/              v4 页面样张（6 册，2026-12-23 重做）
 tools/                qwen_worker.py、layout_gbt_tex.py 等公共工具
 tools/v4/             v4 回审的 6 个通用脚本：pair 审 / apply v2 / blue audit / en span / finalize / layout QA
 tools/templates/      旧版示例脚本（《剑桥中国隋唐史》，v3 时代，只作参考）
